@@ -2,7 +2,7 @@ import * as sgMail from '@sendgrid/mail';
 
 export class NodeMailer {
     static async sendMail(data: { to: string, subject: string, html: string }): Promise<any> {
-        sgMail.setApiKey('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');
+        sgMail.setApiKey('');
         const msg = {
             to: data.to,
             from: 'sarkarsudiptha@gmail.com', // Must be a verified sender
