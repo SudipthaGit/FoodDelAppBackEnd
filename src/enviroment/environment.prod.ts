@@ -1,0 +1,6 @@
+import { enviromentIF } from "./environment";
+
+export const EnvProd:enviromentIF={
+    db_URI:'mongodb+srv://MongoSS:Sudipta1%40@fooddeliveryapp.ah0aaq0.mongodb.net/fooddeliveryapp?retryWrites=true&w=majority&appName=FoodDeliveryApp',
+    Jwt_Secret_Key:'SudiptaProd@',
+}

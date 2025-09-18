@@ -1,0 +1,87 @@
+# User API Documentation
+
+## POST /signup
+- **Description:** Register a new user.
+- **Body:**
+  - `email` (string, required)
+  - `password` (string, required)
+  - `name` (string, required)
+  - `type` (string, required)
+- **Response:**
+  - `success` (boolean)
+  - `message` (string)
+  - `token` (string)
+  - `user` (object)
+
+---
+
+## POST /login
+- **Description:** User login.
+- **Body:**
+  - `email` (string, required)
+  - `password` (string, required)
+- **Response:**
+  - `success` (boolean)
+  - `message` (string)
+  - `token` (string)
+  - `user` (object)
+
+---
+
+## POST /forgotpassword
+- **Description:** Request a password reset email.
+- **Body:**
+  - `email` (string, required)
+- **Response:**
+  - `success` (boolean)
+  - `message` (string)
+
+---
+
+## POST /resetpasswordverify
+- **Description:** Verify password reset token (OTP).
+- **Body:**
+  - `email` (string, required)
+  - `otp` (string, required)
+- **Response:**
+  - `success` (boolean)
+  - `message` (string)
+
+---
+
+## POST /resetpassword
+- **Description:** Reset password using verified token.
+- **Body:**
+  - `password` (string, required)
+- **Response:**
+  - `success` (boolean)
+  - `message` (string)
+
+---
+
+## GET /send/verification/email
+- **Description:** Resend email verification link.
+- **Query:**
+  - `email` (string, required)
+- **Response:**
+  - `success` (boolean)
+  - `message` (string)
+
+---
+
+## PATCH /verifyemail
+- **Description:** Verify user email.
+- **Body:**
+  - `email` (string, required)
+  - `otp` (string, required)
+- **Headers:**
+  - `Authorization: Bearer <token>`
+- **Response:**
+  - `success` (boolean)
+  - `message` (string)
+
+---
+
+**Notes:**
+- All endpoints with validation use `UserValidators` and `GlobalMiddleWare.checkError` for request validation and error handling.
+- `/verifyemail` requires authentication (`Authorization` header with JWT
